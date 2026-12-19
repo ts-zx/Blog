@@ -15,7 +15,8 @@
 - ✅ **TypeScript + Tailwind CSS**
 - ✅ **Cloudflare Pages** free hosting (with Functions)
 - ✅ **Dark mode** with circular theme-switch animation
-- ✅ **RSS / Sitemap / SEO** ready out of the box
+- ✅ **RSS / Sitemap / SEO** ready out of the box — canonical, OG image, JSON-LD structured data, keywords, robots
+- ✅ **Security headers pre-configured** — CSP, HSTS, X-Frame-Options and friends in `public/_headers`
 - ✅ **View counter + Likes** powered by Cloudflare KV
 - ✅ **giscus comments** (GitHub Discussions-based)
 - ✅ **Pagefind full-text search** (build-time indexed)
@@ -102,6 +103,20 @@ Open `src/app/site.config.ts` and fill in the TODO fields:
 6. Set `enabled: true`
 7. Commit and push — auto-deploys
 
+### 🎨 Customize icon & OG image
+
+The repo ships with a generated icon and OG image as placeholders. To make them yours:
+
+    # 1. edit SITE_NAME / SITE_DESC / SITE_URL in scripts/generate-og.py
+    # 2. regenerate
+    python3 scripts/generate-og.py
+    python3 scripts/generate-favicon.py
+
+- `scripts/generate-og.py` → `public/og-default.png`, `public/og-square.png`
+- `scripts/generate-favicon.py` → `favicon.svg` / `.ico` / all PNG sizes / `apple-touch-icon.png`
+
+Requires Python 3 with `Pillow` (and `numpy` for the favicon script).
+
 ### 📁 Project Structure
 
 ```
@@ -150,7 +165,8 @@ MIT — use freely, attribution appreciated.
 - ✅ **TypeScript + Tailwind CSS**
 - ✅ **Cloudflare Pages 免费部署**（自带 Functions）
 - ✅ **暗色模式**，带圆形主题切换动画
-- ✅ **RSS / Sitemap / SEO** 开箱即用
+- ✅ **RSS / Sitemap / SEO** 开箱即用 — canonical、OG 图、JSON-LD 结构化数据、keywords、robots
+- ✅ **安全响应头已配好** — CSP、HSTS、X-Frame-Options 等都在 `public/_headers` 里
 - ✅ **阅读量 + 点赞**（基于 Cloudflare KV）
 - ✅ **giscus 评论**（基于 GitHub Discussions）
 - ✅ **Pagefind 全文搜索**（构建时索引）
@@ -236,6 +252,20 @@ npm install
 5. 填到 `src/app/site.config.ts` 的 `giscus` 字段
 6. 把 `enabled` 改成 `true`
 7. commit 推送，自动部署
+
+### 🎨 生成你自己的图标和 OG 图
+
+仓库里带的是生成好的占位图标和 OG 图，想换成自己的：
+
+    # 1. 改 scripts/generate-og.py 里的 SITE_NAME / SITE_DESC / SITE_URL
+    # 2. 重新生成
+    python3 scripts/generate-og.py
+    python3 scripts/generate-favicon.py
+
+- `scripts/generate-og.py` → `public/og-default.png`、`public/og-square.png`
+- `scripts/generate-favicon.py` → `favicon.svg` / `.ico` / 全部 PNG 尺寸 / `apple-touch-icon.png`
+
+需要 Python 3 和 `Pillow`（图标脚本还需要 `numpy`）。
 
 ### 📁 目录结构
 

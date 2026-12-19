@@ -1,9 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { Sparkles } from "lucide-react";
-import { t as translate, subscribeLocale } from "@/lib/i18n-state";
+import {
+  t as translate,
+  getLocale,
+  subscribeLocale,
+  type Locale,
+} from "@/lib/i18n-state";
 import { siteConfig } from "@/app/site.config";
 
 function useTranslate() {
@@ -17,11 +22,20 @@ export function HomeGreeting() {
   return (
     <section className="py-12">
       <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">
-        {t("home.greeting")} <span className="text-indigo-600 dark:text-indigo-400">{siteConfig.author}</span>.
+        {t("home.greeting")}{" "}
+        <span className="text-indigo-600 dark:text-indigo-400">
+          {siteConfig.author}
+        </span>
+        .
       </h1>
       <p className="mt-4 text-lg text-gray-600 dark:text-gray-400 max-w-2xl leading-relaxed">
-        {siteConfig.description}。
-        <Sparkles className="inline w-5 h-5 text-indigo-500 align-middle ml-1" aria-hidden />
+        {t("home.description")}
+        {t("home.sep")}
+        {t("home.intro")}
+        <Sparkles
+          className="inline w-5 h-5 text-indigo-500 align-middle ml-1"
+          aria-hidden
+        />
       </p>
       <div className="mt-6 flex gap-3 flex-wrap">
         <Link
@@ -46,8 +60,13 @@ export function HomeLatestSection({ children }: { children: React.ReactNode }) {
   return (
     <section className="mt-10">
       <div className="flex items-baseline justify-between">
-        <h2 className="text-2xl font-semibold tracking-tight">{t("home.latestPosts")}</h2>
-        <Link href="/posts" className="text-sm text-indigo-600 dark:text-indigo-400 hover:underline">
+        <h2 className="text-2xl font-semibold tracking-tight">
+          {t("home.latestPosts")}
+        </h2>
+        <Link
+          href="/posts"
+          className="text-sm text-indigo-600 dark:text-indigo-400 hover:underline"
+        >
           {t("home.viewAll")} →
         </Link>
       </div>

@@ -67,13 +67,14 @@ const itemsXml = items
   .join("");
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>${escape(SITE.name)}</title>
     <description>${escape(SITE.description)}</description>
     <link>${escape(SITE.url)}</link>
     <atom:link href="${escape(SITE.url)}/rss.xml" rel="self" type="application/rss+xml" />
     <language>${escape(SITE.language)}</language>
+    <generator>Next.js</generator>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     ${itemsXml}
   </channel>

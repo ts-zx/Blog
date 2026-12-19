@@ -1,0 +1,10 @@
+# Cloudflare Pages 重定向规则
+# 文档：https://developers.cloudflare.com/pages/configuration/redirects/
+#
+# 如果你想把 www 合并回主域（推荐，单站最省事），
+# 取消下面两行注释，并把 example.com 换成你的域名：
+# http://www.example.com/*   https://example.com/:splat   301
+# https://www.example.com/*  https://example.com/:splat   301
+#
+# 如果你想让 www 作为独立站点（比如多语言），保持注释状态，
+# 然后在 Pages 项目的 Custom domains 里把两个域名都加上。

@@ -1,36 +1,70 @@
-// 国际化字典 - 两种语言
+// 国际化字典 - 两种语言（简体中文 / English）
 // 用法：const { t } = useT(); t("nav.home")
+//
+// 本词库与主站博客的通用文案保持同步，
+// 但 **不包含** 主站特有的多站点切换 / Twikoo 评论相关词条 —— 模板是单站形态。
+// 想加第三种语言：复制一段语言块，改 key 即可。
 
 export const translations = {
   "zh-CN": {
-    // 导航
+    // ===== 导航 =====
     "nav.home": "首页",
     "nav.posts": "文章",
     "nav.about": "关于",
-    // 首页
+    // ===== 首页 =====
     "home.greeting": "你好，我是",
     "home.browseAll": "浏览所有文章",
     "home.aboutMe": "关于我",
     "home.latestPosts": "最新文章",
     "home.viewAll": "全部",
-    // 文章卡片
+    "home.description": "记录、思考、分享",
+    "home.intro": "这里记录我的学习、生活和思考，分享技术笔记与日常感悟",
+    "home.sep": "。",
+    "home.emptyTitle": "还没有文章",
+    "home.emptyHint": "去 content/posts 写第一篇吧～",
+    // ===== 文章卡片 / 详情 =====
     "post.readingTime": "分钟阅读",
     "post.minRead": "分钟",
-    // 文章详情
     "post.backToList": "← 返回所有文章",
     "post.backToPosts": "← 回到文章列表",
     "post.comments": "评论",
-    // 搜索
+    "post.views": "阅读量",
+    "post.likes": "点赞",
+    "post.liked": "已点赞",
+    "post.likeFailed": "点赞失败",
+    // ===== 文章列表页 =====
+    "posts.title": "所有文章",
+    "posts.count": "共 {count} 篇",
+    "posts.tagsCount": "共 {count} 篇 · {tags} 个标签",
+    // ===== 关于页 =====
+    "about.title": "关于",
+    "about.heading": "关于我",
+    "about.intro1": "你好，我是 {author}。这里是 {site} —— 一个记录与分享的小角落。",
+    "about.intro2":  "我会在这个网站写一些关于技术、生活、阅读、思考的笔记。如果你也对其中某些话题感兴趣，欢迎留言交流。",
+    "about.email": "邮箱",
+    "about.stack": "本站技术栈",
+    "about.stackDesc": "写作时熟悉的、可嵌入组件",
+    "about.stackItem1": "Next.js 14 + MDX",
+    "about.stackItem2": "TypeScript + Tailwind CSS",
+    "about.stackItem3": "Cloudflare Pages（部署 + Functions）",
+    "about.stackItem4": "Cloudflare KV（阅读量 + 点赞）",
+    "about.stackItem5": "giscus 评论（基于 GitHub Discussions）",
+    "about.commentSystem": "评论系统可在 site.config.ts 里切换",
+    // ===== 搜索 =====
+    "search.title": "搜索",
     "search.placeholder": "搜索文章...",
-    "search.button": "搜索",
-    "search.open": "打开搜索",
-    "search.close": "关闭搜索",
+    "search.loading": "加载搜索索引...",
+    "search.hint": "输入关键词开始搜索，首次打开会加载索引（约 1 秒）",
+    "search.searching": "搜索中...",
     "search.noResults": "没有找到相关文章",
-    "search.placeholderHint": "试试搜索「React」或「生活」",
-    "search.cancel": "取消",
-    // 背景设置
+    "search.close": "关闭",
+    "search.open": "打开",
+    "search.button": "搜索",
+    // ===== 背景设置 =====
     "bg.title": "自定义背景",
     "bg.close": "关闭",
+    "bg.setTitle": "设置自定义背景",
+    "bg.hasTitle": "已设置自定义背景",
     "bg.dragHint": "拖动定位 / 滚轮缩放",
     "bg.opacity": "图片透明度",
     "bg.blur": "模糊度",
@@ -43,88 +77,137 @@ export const translations = {
     "bg.change": "更换",
     "bg.clear": "清除背景",
     "bg.done": "完成",
-    "bg.privacyTip": "🔒 图片只存在你的浏览器本地，不会上传到服务器",
-    // 主题切换
+    "bg.privacyTip": "图片只存在你的浏览器本地，不会上传到服务器",
+    "bg.uploading": "上传中...",
+    "bg.dropHere": "点击或拖拽图片到此处",
+    "bg.formatHint": "支持 jpg/png/webp，最大 5MB",
+    "bg.settings": "设置",
+    "bg.refreshTip":  "背景已设置。如果没立刻看到效果，刷新一下页面（或按 F5）。",
+    "bg.uploadFailed": "上传失败",
+    "bg.clearConfirm": "确定要清除背景吗？",
+    "bg.notImage": "请选择图片文件",
+    "bg.tooLarge": "图片不能超过 5MB",
+    // ===== 主题 =====
     "theme.toggleLight": "切换到浅色模式",
     "theme.toggleDark": "切换到深色模式",
-    // 菜单
+    // ===== 菜单 =====
     "menu.open": "打开菜单",
     "menu.close": "关闭菜单",
     "menu.title": "菜单",
     "menu.escClose": "按 ESC 关闭",
-    // 站点切换
+    // ===== 页脚 =====
+    "footer.copyright": "© {year} {author} · Powered by Next.js",
+    // ===== 404 =====
+    "notFound.title": "404",
+    "notFound.desc": "页面不存在",
+    "notFound.backHome": "返回首页",
+    // ===== 模板补充 =====
+    "search.placeholderHint": "试试搜索「React」或「生活」",
+    "search.cancel": "取消",
     "site.current": "当前",
-    // 通用
     "common.minutes": "分钟",
     "common.minRead": "分钟阅读",
-    // 页脚
-    "footer.copyright": "© {year} {author} · Powered by Next.js",
-    // 404
-    "notFound.title": "404",
-    "notFound.desc": "This page could not be found.",
-    "notFound.backHome": "返回首页",
   },
   en: {
-    // Navigation
+    // ===== Navigation =====
     "nav.home": "Home",
     "nav.posts": "Posts",
     "nav.about": "About",
-    // Home
+    // ===== Home =====
     "home.greeting": "Hi, I'm",
     "home.browseAll": "Browse all posts",
     "home.aboutMe": "About me",
     "home.latestPosts": "Latest posts",
     "home.viewAll": "All",
-    // Post card
+    "home.description": "Recording, thinking, sharing",
+    "home.intro": "Notes on tech, life, reading, and the things I think about",
+    "home.sep": ". ",
+    "home.emptyTitle": "No posts yet",
+    "home.emptyHint": "Write your first one in content/posts",
+    // ===== Post card / detail =====
     "post.readingTime": "min read",
     "post.minRead": "min",
-    // Post detail
     "post.backToList": "← Back to all posts",
     "post.backToPosts": "← Back to posts",
     "post.comments": "Comments",
-    // Search
+    "post.views": "Views",
+    "post.likes": "Like",
+    "post.liked": "Liked",
+    "post.likeFailed": "Failed to like",
+    // ===== Posts list =====
+    "posts.title": "All posts",
+    "posts.count": "{count} posts",
+    "posts.tagsCount": "{count} posts · {tags} tags",
+    // ===== About =====
+    "about.title": "About",
+    "about.heading": "About me",
+    "about.intro1":  "Hi, I'm {author}. This is {site} — a small corner for notes and sharing.",
+    "about.contact": "Contact",
+    "about.email": "Email",
+    "about.stack": "Tech stack",
+    "about.stackDesc": "What I write with and embed",
+    "about.stackItem1": "Next.js 14 + MDX",
+    "about.stackItem2": "TypeScript + Tailwind CSS",
+    "about.stackItem3": "Cloudflare Pages (hosting + Functions)",
+    "about.stackItem4": "Cloudflare KV (views + likes)",
+    "about.stackItem5": "giscus comments (GitHub Discussions)",
+    "about.commentSystem": "Switch the comment system in site.config.ts",
+    // ===== Search =====
+    "search.title": "Search",
     "search.placeholder": "Search posts...",
-    "search.button": "Search",
-    "search.open": "Open search",
-    "search.close": "Close search",
+    "search.loading": "Loading search index...",
+    "search.hint": "Type to search. The index loads on first open (~1s).",
+    "search.searching": "Searching...",
     "search.noResults": "No matching posts found",
-    "search.placeholderHint": "Try searching for \"React\" or \"life\"",
-    "search.cancel": "Cancel",
-    // Background
+    "search.close": "Close",
+    "search.open": "Open search",
+    "search.button": "Search",
+    // ===== Background settings =====
     "bg.title": "Custom Background",
     "bg.close": "Close",
+    "bg.setTitle": "Set a custom background",
+    "bg.hasTitle": "Custom background is set",
     "bg.dragHint": "Drag to position / scroll to zoom",
     "bg.opacity": "Image opacity",
     "bg.blur": "Blur",
-    "bg.overlay": "Overlay (for text clarity)",
+    "bg.overlay": "Overlay (keeps text readable)",
     "bg.zoom": "Zoom",
     "bg.zoomIn": "Zoom in",
     "bg.zoomOut": "Zoom out",
-    "bg.focalPoint": "Focal",
+    "bg.focalPoint": "Focal point",
     "bg.reset": "Reset",
     "bg.change": "Change",
     "bg.clear": "Clear background",
     "bg.done": "Done",
-    "bg.privacyTip": "🔒 Image stored locally in your browser, never uploaded to any server",
-    // Theme
+    "bg.privacyTip":  "Image is stored locally in your browser and never uploaded to any server",
+    "bg.dropHere": "Click or drop an image here",
+    "bg.formatHint": "jpg/png/webp, up to 5MB",
+    "bg.settings": "Settings",
+    "bg.refreshTip":  "Background applied. If you don't see it right away, refresh the page (or press F5).",
+    "bg.uploadFailed": "Upload failed",
+    "bg.clearConfirm": "Clear the background?",
+    "bg.notImage": "Please choose an image file",
+    "bg.tooLarge": "Image must be under 5MB",
+    // ===== Theme =====
     "theme.toggleLight": "Switch to light mode",
     "theme.toggleDark": "Switch to dark mode",
-    // Menu
+    // ===== Menu =====
     "menu.open": "Open menu",
     "menu.close": "Close menu",
     "menu.title": "Menu",
     "menu.escClose": "Press ESC to close",
-    // Site switcher
+    // ===== Footer =====
+    "footer.copyright": "© {year} {author} · Powered by Next.js",
+    // ===== 404 =====
+    "notFound.title": "404",
+    "notFound.desc": "Page not found",
+    "notFound.backHome": "Back to home",
+    // ===== 模板补充 =====
+    "search.placeholderHint": "Try searching for \"React\" or \"life\"",
+    "search.cancel": "Cancel",
     "site.current": "Current",
-    // Common
     "common.minutes": "min",
     "common.minRead": "min read",
-    // Footer
-    "footer.copyright": "© {year} {author} · Powered by Next.js",
-    // 404
-    "notFound.title": "404",
-    "notFound.desc": "This page could not be found.",
-    "notFound.backHome": "Back to home",
   },
 } as const;
 

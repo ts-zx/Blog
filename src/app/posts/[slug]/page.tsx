@@ -67,9 +67,41 @@ export default function PostPage({ params }: { params: { slug: string } }) {
   }
   const { frontmatter, content, readingMinutes } = post;
 
+  // SEO: 文章级结构化数据 (BlogPosting)
+  const url = `${siteConfig.url}/posts/${post.slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#post`,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    headline: frontmatter.title,
+    description: frontmatter.description ?? "",
+    url,
+    datePublished: new Date(frontmatter.date).toISOString(),
+    dateModified: new Date(frontmatter.date).toISOString(),
+    inLanguage: "zh-CN",
+    wordCount: content.length,
+    timeRequired: `PT${readingMinutes}M`,
+    keywords: (frontmatter.tags ?? []).join(", "),
+    author: { "@type": "Person", name: siteConfig.author, url: siteConfig.url },
+    publisher: { "@type": "Person", name: siteConfig.author, url: siteConfig.url },
+    image: `${siteConfig.url}/og-default.png`,
+    ...(frontmatter.tags?.length
+      ? {
+          keywords: frontmatter.tags,
+          articleSection: frontmatter.tags[0],
+        }
+      : {}),
+  };
+
   return (
     <article className="py-10">
       <ReadingProgress />
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <PostBackLink />
 
       <header className="mt-6 pb-6 border-b">
