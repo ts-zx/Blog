@@ -117,6 +117,28 @@ The repo ships with a generated icon and OG image as placeholders. To make them 
 
 Requires Python 3 with `Pillow` (and `numpy` for the favicon script).
 
+### ✍️ Writing posts
+
+Two things that will save you an hour:
+
+**1. Always use fenced code blocks, never 4-space indentation.**
+
+MDX does not treat indented blocks as code — a `{` inside them gets parsed as a JSX expression and the build fails with `Could not parse expression with acorn`:
+
+```
+❌  this breaks the build:
+
+        const x = { a: 1 }
+
+✅  use fences instead:
+
+    const x = { a: 1 }
+```
+
+**2. Put code samples in inline backticks too.**
+
+Anything with curly braces, angle brackets, or `${...}` inside a paragraph needs backticks around it.
+
 ### 📁 Project Structure
 
 ```
@@ -266,6 +288,28 @@ npm install
 - `scripts/generate-favicon.py` → `favicon.svg` / `.ico` / 全部 PNG 尺寸 / `apple-touch-icon.png`
 
 需要 Python 3 和 `Pillow`（图标脚本还需要 `numpy`）。
+
+### ✍️ 写文章
+
+两件能省你一小时的事：
+
+**1. 代码块一律用围栏，不要用 4 空格缩进。**
+
+MDX 不把缩进块当代码块，里面的 `{` 会被当成 JSX 表达式解析，构建直接报 `Could not parse expression with acorn`：
+
+```
+❌  这样会炸构建：
+
+        const x = { a: 1 }
+
+✅  改用围栏：
+
+    const x = { a: 1 }
+```
+
+**2. 正文里的代码片段也要用反引号包起来。**
+
+任何带花括号、尖括号或 `${...}` 的内容，出现在段落里就得加反引号。
 
 ### 📁 目录结构
 
